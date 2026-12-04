@@ -393,9 +393,9 @@ def display_team(name):
 
 def display_tennis_player(name):
     value = str(name or "?").strip()
-    russian = _mapped_value(value, TENNIS_PLAYER_NAMES) or russian_display_name(value)
+    # Player names stay in the spelling returned by the sports API.
     flag = _mapped_value(value, TENNIS_PLAYER_FLAGS)
-    return f"{flag} {russian}" if flag else russian
+    return f"{flag} {value}" if flag else value
 
 
 def display_competition(name):
