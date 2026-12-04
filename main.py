@@ -18,16 +18,16 @@ _sports_api_cache = {}
 # Официальные названия используем для поиска в данных API.
 # Псевдонимы применяются только при выводе в Discord.
 TEAM_ALIASES = {
-    "Liverpool": "Ливерка",
-    "Atletico Madrid": "Матрасники",
-    "Atlético Madrid": "Матрасники",
-    "Barcelona": "Варселона",
-    "Real Madrid": "Реал Вардрид",
-    "Shakhtar Donetsk": "Шлюхтар Донецк",
+    "Liverpool": "Ливерпуль",
+    "Atletico Madrid": "Атлетико Мадрид",
+    "Atlético Madrid": "Атлетико Мадрид",
+    "Barcelona": "Барселона",
+    "Real Madrid": "Реал Мадрид",
+    "Shakhtar Donetsk": "Шахтёр Донецк",
     "Inter Milan": "Интер",
     "Internazionale": "Интер",
-    "Шахтёр Донецк": "Шлюхтар Донецк",
-    "Шахтер Донецк": "Шлюхтар Донецк",
+    "Шахтёр Донецк": "Шахтёр Донецк",
+    "Шахтер Донецк": "Шахтёр Донецк",
 }
 
 # Клубы, за которыми следим независимо от турнира.
@@ -113,11 +113,11 @@ TENNIS_PRIORITY = [
 RUSSIAN_NAMES = {
     # Клубы
     "Dynamo Kyiv": "Динамо Киев", "Dynamo Kiev": "Динамо Киев",
-    "Shakhtar Donetsk": "Шлюхтар Донецк", "Borussia Dortmund": "Боруссия Дортмунд",
-    "Real Madrid": "Реал Вардрид", "Atletico Madrid": "Матрасники",
-    "Atlético Madrid": "Матрасники", "Bayern Munich": "Бавария",
-    "Bayern München": "Бавария", "Barcelona": "Варселона",
-    "Manchester City": "Манчестер Сити", "Liverpool": "Ливерка",
+    "Shakhtar Donetsk": "Шахтёр Донецк", "Borussia Dortmund": "Боруссия Дортмунд",
+    "Real Madrid": "Реал Мадрид", "Atletico Madrid": "Атлетико Мадрид",
+    "Atlético Madrid": "Атлетико Мадрид", "Bayern Munich": "Бавария",
+    "Bayern München": "Бавария", "Barcelona": "Барселона",
+    "Manchester City": "Манчестер Сити", "Liverpool": "Ливерпуль",
     "Arsenal": "Арсенал", "The New Saints": "Нью-Сейнтс",
     "New Saints": "Нью-Сейнтс", "Paris Saint-Germain": "ПСЖ", "PSG": "ПСЖ",
     "Inter Milan": "Интер", "Internazionale": "Интер", "Inter": "Интер",
@@ -179,10 +179,10 @@ RUSSIAN_NAMES = {
 
 # Особые названия стран по просьбе пользователя.
 RUSSIAN_NAMES.update({
-    "Netherlands": "Нидеры",
-    "Slovakia": "Словенско",
-    "San Marino": "Легенды футбола",
-    "Ukraine": "Урина",
+    "Netherlands": "Нидерланды",
+    "Slovakia": "Словакия",
+    "San Marino": "Сан-Марино",
+    "Ukraine": "Украина",
 })
 
 # Флаги национальных сборных. Внутренние названия API не меняются.
@@ -224,6 +224,26 @@ CLUB_BADGES = {
     "The New Saints": "🟢", "New Saints": "🟢",
      "Paris Saint-Germain": "🔵", "PSG": "🔵", "ПСЖ": "🔵",
      "Inter Milan": "🔵", "Internazionale": "🔵", "Inter": "🔵", "Интер": "🔵",
+    "Manchester United": "🔴", "Манчестер Юнайтед": "🔴",
+    "Chelsea": "🔵", "Челси": "🔵", "Tottenham Hotspur": "⚪", "Tottenham": "⚪", "Тоттенхэм": "⚪",
+    "Newcastle United": "⚫", "Ньюкасл": "⚫", "Aston Villa": "🟣", "Астон Вилла": "🟣",
+    "AC Milan": "🔴", "Milan": "🔴", "Милан": "🔴", "Juventus": "⚫", "Ювентус": "⚫",
+    "Roma": "🟡", "Рома": "🟡", "Napoli": "🔵", "Наполи": "🔵", "Lazio": "🩵", "Лацио": "🩵",
+    "Atalanta": "🔵", "Аталанта": "🔵", "Bayer Leverkusen": "🔴", "Leverkusen": "🔴", "Байер": "🔴",
+    "RB Leipzig": "🔴", "РБ Лейпциг": "🔴", "Eintracht Frankfurt": "🔴", "Айнтрахт": "🔴",
+    "Borussia Monchengladbach": "⚫", "Borussia Mönchengladbach": "⚫", "Боруссия Мёнхенгладбах": "⚫",
+    "Ajax": "🔴", "Аякс": "🔴", "PSV": "🔴", "ПСВ": "🔴", "Feyenoord": "🔴", "Фейеноорд": "🔴",
+    "Benfica": "🔴", "Бенфика": "🔴", "Porto": "🔵", "Порту": "🔵", "Sporting CP": "🟢", "Спортинг": "🟢",
+    "Celtic": "🟢", "Селтик": "🟢", "Rangers": "🔵", "Рейнджерс": "🔵",
+    "Dynamo Kyiv": "🔵", "Dynamo Kiev": "🔵", "Динамо Киев": "🔵", "Динамо Київ": "🔵",
+    "Fenerbahce": "🟡", "Fenerbahçe": "🟡", "Фенербахче": "🟡",
+    "Galatasaray": "🟡", "Галатасарай": "🟡", "Besiktas": "⚫", "Beşiktaş": "⚫", "Бешикташ": "⚫",
+    "Olympique Marseille": "🩵", "Marseille": "🩵", "Марсель": "🩵",
+    "Lyon": "🔵", "Лион": "🔵", "Monaco": "🔴", "Монако": "🔴",
+    "Club Brugge": "🔵", "Брюгге": "🔵", "Anderlecht": "🟣", "Андерлехт": "🟣",
+    "Copenhagen": "⚪", "Копенгаген": "⚪", "Red Star Belgrade": "🔴", "Црвена Звезда": "🔴",
+    "Olympiacos": "🔴", "Олимпиакос": "🔴", "Panathinaikos": "🟢", "Панатинаикос": "🟢",
+    "Salzburg": "🔴", "Зальцбург": "🔴", "Rapid Vienna": "🟢", "Рапид": "🟢",
 }
 
 TENNIS_PLAYER_NAMES = {
@@ -1358,8 +1378,6 @@ def main():
     else:
         lines.append("_Матчи выбранных игроков на сегодня не найдены._")
         lines.append("")
-
-    lines += build_daily_analysis(soccer, tennis)
 
     discord_send("\n".join(lines), today.strftime("%d.%m.%Y"))
     print(
