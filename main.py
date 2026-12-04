@@ -18,16 +18,16 @@ _sports_api_cache = {}
 # Официальные названия используем для поиска в данных API.
 # Псевдонимы применяются только при выводе в Discord.
 TEAM_ALIASES = {
-    "Liverpool": "Ливерпуль",
+    "Liverpool": "Ливерка",
     "Atletico Madrid": "Атлетико Мадрид",
     "Atlético Madrid": "Атлетико Мадрид",
-    "Barcelona": "Барселона",
-    "Real Madrid": "Реал Мадрид",
-    "Shakhtar Donetsk": "Шахтёр Донецк",
+    "Barcelona": "Варселона",
+    "Real Madrid": "Реал Вардрид",
+    "Shakhtar Donetsk": "Шлюхтар Донецк",
     "Inter Milan": "Интер",
     "Internazionale": "Интер",
-    "Шахтёр Донецк": "Шахтёр Донецк",
-    "Шахтер Донецк": "Шахтёр Донецк",
+    "Шахтёр Донецк": "Шлюхтар Донецк",
+    "Шахтер Донецк": "Шлюхтар Донецк",
 }
 
 # Клубы, за которыми следим независимо от турнира.
@@ -112,12 +112,12 @@ TENNIS_PRIORITY = [
 # Неизвестные английские названия ниже автоматически транслитерируются кириллицей.
 RUSSIAN_NAMES = {
     # Клубы
-    "Dynamo Kyiv": "Динамо Киев", "Dynamo Kiev": "Динамо Киев",
-    "Shakhtar Donetsk": "Шахтёр Донецк", "Borussia Dortmund": "Боруссия Дортмунд",
-    "Real Madrid": "Реал Мадрид", "Atletico Madrid": "Атлетико Мадрид",
+    "Dynamo Kyiv": "Днонамо Киев", "Dynamo Kiev": "Днонамо Киев",
+    "Shakhtar Donetsk": "Шлюхтар Донецк", "Borussia Dortmund": "Боруссия Дортмунд",
+    "Real Madrid": "Реал Вардрид", "Atletico Madrid": "Атлетико Мадрид",
     "Atlético Madrid": "Атлетико Мадрид", "Bayern Munich": "Бавария",
-    "Bayern München": "Бавария", "Barcelona": "Барселона",
-    "Manchester City": "Манчестер Сити", "Liverpool": "Ливерпуль",
+    "Bayern München": "Бавария", "Barcelona": "Варселона",
+    "Manchester City": "Свинчестер Сити", "Liverpool": "Ливерка",
     "Arsenal": "Арсенал", "The New Saints": "Нью-Сейнтс",
     "New Saints": "Нью-Сейнтс", "Paris Saint-Germain": "ПСЖ", "PSG": "ПСЖ",
     "Inter Milan": "Интер", "Internazionale": "Интер", "Inter": "Интер",
@@ -212,7 +212,7 @@ NATIONAL_FLAGS = {
 
 # Для клубов используем ровно один цветной значок.
 CLUB_BADGES = {
-     "Dynamo Kyiv": "🔵", "Dynamo Kiev": "🔵", "Динамо Киев": "🔵", "Динамо Київ": "🔵",
+     "Dynamo Kyiv": "🔵", "Dynamo Kiev": "🔵", "Динамо Киев": "🔵", "Днонамо Киев": "🔵", "Динамо Київ": "🔵",
      "Shakhtar Donetsk": "🟠", "Шахтёр Донецк": "🟠", "Шахтер Донецк": "🟠",
     "Borussia Dortmund": "🟡", "Боруссия Дортмунд": "🟡",
      "Real Madrid": "⚪", "Реал Мадрид": "⚪",
