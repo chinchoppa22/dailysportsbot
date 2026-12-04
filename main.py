@@ -349,22 +349,24 @@ def format_time(iso_time):
 
 
 def russian_display_name(name):
-    """Переводит известные названия; неизвестные английские транслитерирует."""
+    """Оставляет оригинальное написание, кроме согласованных авторских прозвищ."""
     value = str(name or "?").strip()
     normalized = normalize(value)
-    for original, russian in RUSSIAN_NAMES.items():
-        if normalize(original) == normalized:
-            return russian
-    # Сначала сохраняем уже заданные авторские прозвища.
-    for original, nickname in TEAM_ALIASES.items():
+    custom_names = {
+        "Liverpool": "Ливерка",
+        "Shakhtar Donetsk": "Шлюхтар Донецк",
+        "Шахтёр Донецк": "Шлюхтар Донецк",
+        "Шахтер Донецк": "Шлюхтар Донецк",
+        "Dynamo Kyiv": "Днонамо Киев",
+        "Dynamo Kiev": "Днонамо Киев",
+        "Real Madrid": "Реал Вардрид",
+        "Barcelona": "Варселона",
+        "Manchester City": "Свинчестер Сити",
+    }
+    for original, nickname in custom_names.items():
         if normalize(original) == normalized:
             return nickname
-    # Если в названии есть кириллица, не портим его транслитерацией.
-    if re.search(r"[а-яё]", value, re.IGNORECASE):
-        return value
-    # Сохраняем спортивные аббревиатуры и переводим остальное.
-    value = re.sub(r"\b(ATP|WTA|ITF|FIFA|UEFA|FC|SC|CF|AC|BC)\b", lambda m: m.group(1), value, flags=re.I)
-    return transliterate_to_russian(value)
+    return value
 
 
 def _mapped_value(name, mapping):
