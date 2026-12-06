@@ -607,10 +607,13 @@ def is_soccer_relevant(event):
     away = event.get("away_team", "")
     league = (event.get("league") or {}).get("title", "")
 
-    # Из клубов берём только команды из заданного списка.
+    # Важно: клубы сравниваем по полному нормализованному названию,
+    # а не через contains_name(). Иначе Barcelona Guayaquil,
+    # Barcelona SC и похожие команды ошибочно проходят как Barcelona.
+    selected_club_names = {normalize(name) for name in SOCCER_CLUBS}
     selected_club = (
-        contains_name(home, SOCCER_CLUBS)
-        or contains_name(away, SOCCER_CLUBS)
+        normalize(home) in selected_club_names
+        or normalize(away) in selected_club_names
     )
 
     # Из турниров берём УПЛ, Кубок Украины и три еврокубка.
@@ -621,6 +624,36 @@ def is_soccer_relevant(event):
     national_match = is_national_team_match(event)
 
     return selected_club or selected_competition or national_match
+
+
+def deduplicate_soccer_events(events):
+    """Remove repeated football fixtures while preserving source order."""
+    unique = []
+    seen = set()
+
+    for event in events:
+        event_id = event.get("id") or event.get("event_id")
+        if event_id:
+            key = ("id", str(event_id))
+        else:
+            # Fallback for feeds that do not expose a stable event ID.
+            teams = tuple(sorted((
+                normalize(event.get("home_team", "")),
+                normalize(event.get("away_team", "")),
+            )))
+            key = (
+                "fixture",
+                event.get("commence_time", ""),
+                teams,
+                normalize((event.get("league") or {}).get("title", "")),
+            )
+
+        if key in seen:
+            continue
+        seen.add(key)
+        unique.append(event)
+
+    return unique
 
 
 def soccer_sort_key(event):
@@ -1290,12 +1323,12 @@ def main():
 
     today = now.date()
 
-    soccer = [
+    soccer = deduplicate_soccer_events([
         event for event in get_fixtures("soccer")
         if event.get("commence_time")
         and local_day(event["commence_time"]) == today
         and is_soccer_relevant(event)
-    ]
+    ])
     odds_tennis = get_fixtures("tennis")
     tennis = get_sportsapi_tennis_fixtures(today, odds_tennis)
     if not tennis:
